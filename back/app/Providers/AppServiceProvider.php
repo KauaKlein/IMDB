@@ -12,7 +12,15 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind(
+            \App\core\actors\resource\interface\int_resource_actors::class,
+            \App\core\infra\laravel\resources\cls_resource_actors::class
+        );
+
+        $this->app->bind(
+            \App\core\movies\resource\interface\int_resource_movies::class,
+            \App\core\infra\laravel\resources\cls_resource_movies::class
+        );
     }
 
     /**

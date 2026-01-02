@@ -32,3 +32,8 @@ Route::delete('movies/{id}', [MoviesController::class, 'destroy']);
 
 // *** ACTORS ***
 Route::get('actors', [ActorsController::class, 'index'])->name('actors.index');
+Route::get('actors/{id}', [ActorsController::class, 'show'])->where('id', '[0-9]+');
+Route::post('actors', [ActorsController::class, 'store']);
+Route::put('actors/{id}', [ActorsController::class, 'update']);
+Route::delete('actors/{id}', [ActorsController::class, 'destroy']);
+
